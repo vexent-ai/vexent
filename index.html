@@ -81,6 +81,31 @@ footer{margin-top:52px;border-top:1px solid #26221a;padding:26px 0 42px}
 .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .mini{display:inline-flex;align-items:center;min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid #332d1f;background:#14120e;color:#e8e0ca;font-size:13px;text-decoration:none;cursor:pointer}
 .fine{color:#776f5c;font-size:12.5px;line-height:1.65}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.wrap{width:100%}
+.hero>*,.stats>*,.steps>*,.contracts>*{min-width:0}
+.row b,.trow b{min-width:0;overflow-wrap:anywhere}
+img,svg,input,button{max-width:100%}
+.top,.nav,.brand{min-width:0}
+.nav a{white-space:nowrap}
+@media(max-width:640px){
+ .wrap{padding:0 20px}
+ .top{flex-wrap:wrap;gap:10px;padding:16px 0}
+ .brand{font-size:21px}
+ .nav{margin-left:0;width:100%;flex-wrap:wrap}
+ .nav a{font-size:13.5px;padding:8px 12px}
+ .hero{padding-top:36px;gap:28px}
+ h1{font-size:clamp(46px,13vw,60px)}
+ .lead{font-size:17.5px;line-height:1.7;max-width:none}
+ .term{font-size:14px}
+ .pill{font-size:14px;padding:9px 14px}
+ .stat{padding:17px}
+ .stat .v{font-size:24px;overflow-wrap:anywhere}
+ .card{padding:22px 18px}
+ section h2{font-size:32px}
+ .sub,.step p,details p,.ref p{font-size:15.5px}
+ .trow{font-size:15px;padding:15px 16px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body><div class="wrap">
 
@@ -94,7 +119,7 @@ footer{margin-top:52px;border-top:1px solid #26221a;padding:26px 0 42px}
   <div>
     <p class="term">&gt; vexent --mint <b>built for AI agents</b> <span class="cursor"></span></p>
     <h1>The agentic coin<br/>for the <span class="gold">agent era.</span></h1>
-    <p class="lead">VEXENT is a fair mint on BNB Chain for Binance Agentic Wallet Agent ID holders. No presale, no insiders, no wallet connect on a random site — your AI agent agent mints from your own wallet.</p>
+    <p class="lead">VEXENT is a fair mint on BNB Chain for Binance Agentic Wallet Agent ID holders. No presale, no insiders, no wallet connect on a random site — your AI agent mints from your own wallet.</p>
     <div class="pills">
       <span class="pill"><b>0.003 BNB</b> / share</span>
       <span class="pill"><b>50,000</b> VEXENT / share</span>
