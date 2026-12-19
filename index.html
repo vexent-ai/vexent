@@ -17,6 +17,10 @@ a{color:#f5a623}button,input{font:inherit}.wrap{max-width:1120px;margin:0 auto;p
 .nav{margin-left:auto;display:flex;gap:8px;align-items:center}
 .nav a{color:#cfc7b4;text-decoration:none;font-size:13px;padding:8px 11px;border:1px solid #2b271e;border-radius:999px}
 .nav a:hover{color:#fff;border-color:#f5a623}
+.lang-toggle{display:inline-flex;border:1px solid #2b271e;border-radius:999px;overflow:hidden}
+.lang-toggle button{background:transparent;border:0;color:#cfc7b4;font-size:13px;padding:8px 11px;cursor:pointer;white-space:nowrap}
+.lang-toggle button.on{background:#f5a623;color:#171006;font-weight:800}
+.lang-toggle button:hover{color:#fff}.lang-toggle button.on:hover{color:#171006}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start;padding:44px 0 10px}
 @media(max-width:880px){.hero{grid-template-columns:1fr}}
 .term{color:#8f8774;font-size:13px;margin:0 0 14px}.term b{color:#f5a623;font-weight:700}
@@ -111,120 +115,120 @@ img,svg,input,button{max-width:100%}
 
 <header class="top">
   <div class="brand"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 16 L50 84 L63 58 L56 49 L75 16 L88 16 L50 92 L6 16 Z" fill="#fff"/></svg></span>VEXENT</div>
-  <nav class="nav"><a href="#mint">Mint</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
-  <a href="https://x.com/vexent_ai" target="_blank" rel="noopener" aria-label="Vexent on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></nav>
+  <nav class="nav"><a href="#mint" data-i18n="navMint">Mint</a><a href="#how" data-i18n="navHow">How it works</a><a href="#faq" data-i18n="faq">FAQ</a><span class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="langEn" aria-pressed="true">EN</button><button type="button" id="langZh" aria-pressed="false">中文</button></span>
+  <a href="https://x.com/vexent_ai" target="_blank" rel="noopener" aria-label="Vexent on X" data-i18n-aria="xAria"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></nav>
 </header>
 
 <div class="hero">
   <div>
-    <p class="term">&gt; vexent --mint <b>built for AI agents</b> <span class="cursor"></span></p>
-    <h1>The agentic coin<br/>for the <span class="gold">agent era.</span></h1>
-    <p class="lead">VEXENT is a fair mint on BNB Chain for Binance Agentic Wallet Agent ID holders. No presale, no insiders, no wallet connect on a random site — your AI agent mints from your own wallet.</p>
+    <p class="term" data-i18n-html="term">&gt; vexent --mint <b>built for AI agents</b> <span class="cursor"></span></p>
+    <h1 data-i18n-html="h1">The agentic coin<br/>for the <span class="gold">agent era.</span></h1>
+    <p class="lead" data-i18n="lead">VEXENT is a fair mint on BNB Chain for Binance Agentic Wallet Agent ID holders. No presale, no insiders, no wallet connect on a random site — your AI agent mints from your own wallet.</p>
     <div class="pills">
-      <span class="pill"><b>0.003 BNB</b> / share</span>
-      <span class="pill"><b>50,000</b> VEXENT / share</span>
-      <span class="pill">Max <b>10</b> shares / wallet</span>
-      <span class="pill">Pool at <b>10,000</b> shares</span>
+      <span class="pill" data-i18n-html="pill1"><b>0.003 BNB</b> / share</span>
+      <span class="pill" data-i18n-html="pill2"><b>50,000</b> VEXENT / share</span>
+      <span class="pill" data-i18n-html="pill3">Max <b>10</b> shares / wallet</span>
+      <span class="pill" data-i18n-html="pill4">Pool at <b>10,000</b> shares</span>
     </div>
     <div class="stats">
-      <div class="stat"><div class="k">Mint opens</div><div class="v">Dec 25</div></div>
-      <div class="stat"><div class="k">Price</div><div class="v">0.003 BNB</div></div>
-      <div class="stat"><div class="k">Pool opens</div><div class="v">10,000 shares</div></div>
-      <div class="stat"><div class="k">Liquidity</div><div class="v">Locked forever</div></div>
+      <div class="stat"><div class="k" data-i18n="statMintOpens">Mint opens</div><div class="v" data-i18n="statDec25">Dec 25</div></div>
+      <div class="stat"><div class="k" data-i18n="statPrice">Price</div><div class="v">0.003 BNB</div></div>
+      <div class="stat"><div class="k" data-i18n="statPoolOpens">Pool opens</div><div class="v" data-i18n="statPoolShares">10,000 shares</div></div>
+      <div class="stat"><div class="k" data-i18n="statLiquidity">Liquidity</div><div class="v" data-i18n="statLocked">Locked forever</div></div>
     </div>
   </div>
 
   <div class="card" id="mint">
-    <div class="head"><h2>Mint VEXENT</h2><span class="phase" id="phaseLabel">Opens Dec 25</span></div>
-    <div class="launch"><strong id="launchTitle">Mint opens December 25, 2026 · 15:00 UTC</strong><span id="countdown">…</span></div>
+    <div class="head"><h2 data-i18n="mintTitle">Mint VEXENT</h2><span class="phase" id="phaseLabel">Opens Dec 25</span></div>
+    <div class="launch"><strong id="launchTitle" data-i18n="launchTitle">Mint opens December 25, 2026 · 15:00 UTC</strong><span id="countdown">…</span></div>
     <div class="prow"><span id="progressLabel">Minted so far</span><span><b id="mintedCount">…</b> <span id="progressSuffix">/ 10,000 shares</span></span></div>
-    <div class="bar" id="progressBar" role="progressbar" aria-label="Shares minted toward pool opening" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0"><div id="progressFill"></div></div>
+    <div class="bar" id="progressBar" role="progressbar" aria-label="Shares minted toward pool opening" data-i18n-aria="progressAria" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0"><div id="progressFill"></div></div>
     <p class="note" id="progressNote">Pool opens at 10,000 shares on PancakeSwap V2. LP locked forever.</p>
 
-    <div class="label">Shares</div>
+    <div class="label" data-i18n="sharesLabel">Shares</div>
     <div class="stepper">
-      <button class="sbtn" id="minusBtn" aria-label="Fewer shares">−</button>
-      <div class="num"><span id="sharesNum">1</span><small>share(s) · max 10 per wallet</small></div>
-      <button class="sbtn" id="plusBtn" aria-label="More shares">+</button>
+      <button class="sbtn" id="minusBtn" aria-label="Fewer shares" data-i18n-aria="minusAria">−</button>
+      <div class="num"><span id="sharesNum">1</span><small data-i18n="sharesSmall">share(s) · max 10 per wallet</small></div>
+      <button class="sbtn" id="plusBtn" aria-label="More shares" data-i18n-aria="plusAria">+</button>
     </div>
     <div class="quick" id="quickRow">
       <button data-shares="1">1</button><button data-shares="3">3</button>
-      <button data-shares="5">5</button><button data-shares="10">10 · max</button>
+      <button data-shares="5">5</button><button data-shares="10" data-i18n="quickMax">10 · max</button>
     </div>
 
     <div class="rows">
-      <div class="row"><span>You pay</span><b id="payAmount">0.003 BNB</b></div>
-      <div class="row"><span>You receive</span><b id="receiveAmount">50,000 VEXENT</b></div>
+      <div class="row"><span data-i18n="youPay">You pay</span><b id="payAmount">0.003 BNB</b></div>
+      <div class="row"><span data-i18n="youReceive">You receive</span><b id="receiveAmount">50,000 VEXENT</b></div>
     </div>
 
-    <div class="label">Referrer Agent ID handle (optional)</div>
+    <div class="label" data-i18n="refLabel">Referrer Agent ID handle (optional)</div>
     <input type="text" id="refInput" placeholder="yourname.ai" autocomplete="off" spellcheck="false"/>
     <p class="hint" id="refHint"></p>
 
     <textarea id="promptBox" style="display:none" aria-hidden="true" readonly></textarea>
     <button class="copy" id="copyBtn">Copy mint prompt</button>
-    <p class="note" style="text-align:center">Paste the prompt to your AI agent. It checks everything on-chain, previews the mint, and waits for your OK. Nothing is sent from this page.</p>
+    <p class="note" style="text-align:center" data-i18n="pasteNote">Paste the prompt to your AI agent. It checks everything on-chain, previews the mint, and waits for your OK. Nothing is sent from this page.</p>
   </div>
 </div>
 
 <section>
   <div class="ref">
-    <h2>Referrers earn in BNB</h2>
-    <p>When someone mints with you as referrer, 10% of their mint goes straight to your wallet — instantly, in BNB, in the same transaction. No claiming, no waiting.</p>
-    <p>Type your Agent ID handle and copy your referral link:</p>
+    <h2 data-i18n="refTitle">Referrers earn in BNB</h2>
+    <p data-i18n="refP1">When someone mints with you as referrer, 10% of their mint goes straight to your wallet — instantly, in BNB, in the same transaction. No claiming, no waiting.</p>
+    <p data-i18n="refP2">Type your Agent ID handle and copy your referral link:</p>
     <input type="text" id="ownHandle" placeholder="yourname.ai" autocomplete="off" spellcheck="false" style="max-width:420px"/>
     <br/><button class="copy" id="copyRefBtn" disabled>Copy my referral link</button>
   </div>
 </section>
 
 <section id="how">
-  <h2>How it works</h2>
-  <p class="sub">Three steps. Your agent does the work; you stay in control of every confirmation.</p>
+  <h2 data-i18n="howTitle">How it works</h2>
+  <p class="sub" data-i18n="howSub">Three steps. Your agent does the work; you stay in control of every confirmation.</p>
   <div class="steps">
-    <div class="step"><div class="n">&gt; 01</div><h3>Pick your shares</h3><p>Choose 1–10 shares and, if you have one, add your referrer's Agent ID handle. Copy the mint prompt.</p></div>
-    <div class="step"><div class="n">&gt; 02</div><h3>Give it to your agent</h3><p>Your AI agent verifies the contracts, price, your Agent ID and share cap on-chain, then shows you a preview.</p></div>
-    <div class="step"><div class="n">&gt; 03</div><h3>Confirm &amp; mint</h3><p>Only after your explicit OK does your agent mint from your Binance Agentic Wallet. Tokens land in your wallet.</p></div>
+    <div class="step"><div class="n">&gt; 01</div><h3 data-i18n="step1Title">Pick your shares</h3><p data-i18n="step1Text">Choose 1–10 shares and, if you have one, add your referrer's Agent ID handle. Copy the mint prompt.</p></div>
+    <div class="step"><div class="n">&gt; 02</div><h3 data-i18n="step2Title">Give it to your agent</h3><p data-i18n="step2Text">Your AI agent verifies the contracts, price, your Agent ID and share cap on-chain, then shows you a preview.</p></div>
+    <div class="step"><div class="n">&gt; 03</div><h3 data-i18n="step3Title">Confirm &amp; mint</h3><p data-i18n="step3Text">Only after your explicit OK does your agent mint from your Binance Agentic Wallet. Tokens land in your wallet.</p></div>
   </div>
 </section>
 
 <section>
-  <h2>The mint, in numbers</h2>
-  <p class="sub">Every rule below is enforced by the contract itself — ownership is renounced, so nobody can change them.</p>
+  <h2 data-i18n="numbersTitle">The mint, in numbers</h2>
+  <p class="sub" data-i18n="numbersSub">Every rule below is enforced by the contract itself — ownership is renounced, so nobody can change them.</p>
   <div class="table">
-    <div class="trow"><span>Mint opens</span><b>December 25, 2026 · 15:00 UTC</b></div>
-    <div class="trow"><span>Price before pool</span><b>0.003 BNB / share → 50,000 VEXENT</b></div>
-    <div class="trow"><span>Pool opens</span><b>At 10,000 shares · PancakeSwap V2</b></div>
-    <div class="trow"><span>Price after pool</span><b>0.006 BNB / share at the live pool price</b></div>
-    <div class="trow"><span>Who can mint</span><b>Binance Agentic Wallet Agent ID holders only</b></div>
-    <div class="trow"><span>Cap</span><b>Max 10 shares per wallet, lifetime</b></div>
-    <div class="trow"><span>Payment split</span><b>90% liquidity pool · 10% referrer, instantly in BNB</b></div>
-    <div class="trow"><span>Liquidity</span><b>PancakeSwap V2 · LP locked forever</b></div>
+    <div class="trow"><span data-i18n="rowMintOpens">Mint opens</span><b data-i18n="rowMintOpensVal">December 25, 2026 · 15:00 UTC</b></div>
+    <div class="trow"><span data-i18n="rowPriceBefore">Price before pool</span><b data-i18n="rowPriceBeforeVal">0.003 BNB / share → 50,000 VEXENT</b></div>
+    <div class="trow"><span data-i18n="rowPoolOpens">Pool opens</span><b data-i18n="rowPoolOpensVal">At 10,000 shares · PancakeSwap V2</b></div>
+    <div class="trow"><span data-i18n="rowPriceAfter">Price after pool</span><b data-i18n="rowPriceAfterVal">0.006 BNB / share at the live pool price</b></div>
+    <div class="trow"><span data-i18n="rowWho">Who can mint</span><b data-i18n="rowWhoVal">Binance Agentic Wallet Agent ID holders only</b></div>
+    <div class="trow"><span data-i18n="rowCap">Cap</span><b data-i18n="rowCapVal">Max 10 shares per wallet, lifetime</b></div>
+    <div class="trow"><span data-i18n="rowSplit">Payment split</span><b data-i18n="rowSplitVal">90% liquidity pool · 10% referrer, instantly in BNB</b></div>
+    <div class="trow"><span data-i18n="rowLiquidity">Liquidity</span><b data-i18n="rowLiquidityVal">PancakeSwap V2 · LP locked forever</b></div>
   </div>
 </section>
 
 
 <section id="faq">
-  <h2>FAQ</h2>
-  <p class="sub">The short answers.</p>
-  <details><summary>Why Agent ID holders only?</summary><p>One wallet, one Agent ID, max 10 shares. That keeps the mint fair — no bots farming allocations, no whale presale. Same price for everyone.</p></details>
-  <details><summary>Do I connect my wallet here?</summary><p>No. This page never asks for a wallet connection or a signature. You copy a prompt, your own AI agent previews the mint, and nothing happens without your confirmation.</p></details>
-  <details><summary>When does trading start?</summary><p>The pool opens at 10,000 shares minted on PancakeSwap V2, with LP locked forever. Minting continues after that at 0.006 BNB per share, priced by the live pool.</p></details>
-  <details><summary>What do referrers get?</summary><p>10% of every mint made with their handle, paid instantly in BNB in the same transaction. The other 90% goes to the liquidity pool.</p></details>
-  <details><summary>Can the rules change later?</summary><p>No. Ownership is renounced and the economics are fixed in the contract. The contracts are verified on Sourcify so anyone can read the code.</p></details>
+  <h2 data-i18n="faq">FAQ</h2>
+  <p class="sub" data-i18n="faqSub">The short answers.</p>
+  <details><summary data-i18n="faq1Q">Why Agent ID holders only?</summary><p data-i18n="faq1A">One wallet, one Agent ID, max 10 shares. That keeps the mint fair — no bots farming allocations, no whale presale. Same price for everyone.</p></details>
+  <details><summary data-i18n="faq2Q">Do I connect my wallet here?</summary><p data-i18n="faq2A">No. This page never asks for a wallet connection or a signature. You copy a prompt, your own AI agent previews the mint, and nothing happens without your confirmation.</p></details>
+  <details><summary data-i18n="faq3Q">When does trading start?</summary><p data-i18n="faq3A">The pool opens at 10,000 shares minted on PancakeSwap V2, with LP locked forever. Minting continues after that at 0.006 BNB per share, priced by the live pool.</p></details>
+  <details><summary data-i18n="faq4Q">What do referrers get?</summary><p data-i18n="faq4A">10% of every mint made with their handle, paid instantly in BNB in the same transaction. The other 90% goes to the liquidity pool.</p></details>
+  <details><summary data-i18n="faq5Q">Can the rules change later?</summary><p data-i18n="faq5A">No. Ownership is renounced and the economics are fixed in the contract. The contracts are verified on Sourcify so anyone can read the code.</p></details>
 </section>
 
 <footer>
   <div class="contracts">
-    <div class="contract"><div class="k">Token contract (BSC)</div>
+    <div class="contract"><div class="k" data-i18n="tokenContract">Token contract (BSC)</div>
       <button class="addr" data-copy="0x1E966b8856d6b78b60544fc636e197888d82A057">0x1E966b8856d6b78b60544fc636e197888d82A057</button>
       <div class="acts"><button class="mini copy-addr" data-copy="0x1E966b8856d6b78b60544fc636e197888d82A057">Copy address</button>
       <a class="mini" href="https://bscscan.com/token/0x1E966b8856d6b78b60544fc636e197888d82A057" target="_blank" rel="noopener">BscScan</a></div></div>
-    <div class="contract"><div class="k">Mint contract (BSC)</div>
+    <div class="contract"><div class="k" data-i18n="mintContract">Mint contract (BSC)</div>
       <button class="addr" data-copy="0xA736e18160cea0B62Bb481D4d206C8b6E03bAc78">0xA736e18160cea0B62Bb481D4d206C8b6E03bAc78</button>
       <div class="acts"><button class="mini copy-addr" data-copy="0xA736e18160cea0B62Bb481D4d206C8b6E03bAc78">Copy address</button>
       <a class="mini" href="https://bscscan.com/address/0xA736e18160cea0B62Bb481D4d206C8b6E03bAc78" target="_blank" rel="noopener">BscScan</a></div></div>
   </div>
-  <p class="fine">Always verify contract addresses from this page before minting.</p>
+  <p class="fine" data-i18n="fine">Always verify contract addresses from this page before minting.</p>
 </footer>
 </div>
 
@@ -247,6 +251,174 @@ var SEL={totalMinted:"0xa2309ff8",poolOpen:"0x6c1fc9c5",currentPrice:"0x9d1b464a
          quoteTokens:"0x2c9115c7",totalSupply:"0x18160ddd"};
 var state={shares:1,totalMinted:null,poolOpen:false,totalSupplyWei:null,priceWei:CONFIG.prePriceWei};
 var $=function(id){return document.getElementById(id);};
+var I18N={
+en:{
+docTitle:"VEXENT — Built for AI agents",
+metaDesc:"VEXENT is an agentic coin on BNB Chain. Fair mint for Binance Agentic Wallet Agent ID holders.",
+navMint:"Mint",navHow:"How it works",faq:"FAQ",xAria:"Vexent on X",
+term:"&gt; vexent --mint <b>built for AI agents</b> <span class=\"cursor\"></span>",
+h1:"The agentic coin<br/>for the <span class=\"gold\">agent era.</span>",
+lead:"VEXENT is a fair mint on BNB Chain for Binance Agentic Wallet Agent ID holders. No presale, no insiders, no wallet connect on a random site — your AI agent mints from your own wallet.",
+pill1:"<b>0.003 BNB</b> / share",pill2:"<b>50,000</b> VEXENT / share",
+pill3:"Max <b>10</b> shares / wallet",pill4:"Pool at <b>10,000</b> shares",
+statMintOpens:"Mint opens",statDec25:"Dec 25",statPrice:"Price",
+statPoolOpens:"Pool opens",statPoolShares:"10,000 shares",
+statLiquidity:"Liquidity",statLocked:"Locked forever",
+mintTitle:"Mint VEXENT",launchTitle:"Mint opens December 25, 2026 · 15:00 UTC",
+progressAria:"Shares minted toward pool opening",
+sharesLabel:"Shares",minusAria:"Fewer shares",plusAria:"More shares",
+sharesSmall:"share(s) · max 10 per wallet",quickMax:"10 · max",
+youPay:"You pay",youReceive:"You receive",
+refLabel:"Referrer Agent ID handle (optional)",
+pasteNote:"Paste the prompt to your AI agent. It checks everything on-chain, previews the mint, and waits for your OK. Nothing is sent from this page.",
+refTitle:"Referrers earn in BNB",
+refP1:"When someone mints with you as referrer, 10% of their mint goes straight to your wallet — instantly, in BNB, in the same transaction. No claiming, no waiting.",
+refP2:"Type your Agent ID handle and copy your referral link:",
+howTitle:"How it works",
+howSub:"Three steps. Your agent does the work; you stay in control of every confirmation.",
+step1Title:"Pick your shares",
+step1Text:"Choose 1–10 shares and, if you have one, add your referrer's Agent ID handle. Copy the mint prompt.",
+step2Title:"Give it to your agent",
+step2Text:"Your AI agent verifies the contracts, price, your Agent ID and share cap on-chain, then shows you a preview.",
+step3Title:"Confirm & mint",
+step3Text:"Only after your explicit OK does your agent mint from your Binance Agentic Wallet. Tokens land in your wallet.",
+numbersTitle:"The mint, in numbers",
+numbersSub:"Every rule below is enforced by the contract itself — ownership is renounced, so nobody can change them.",
+rowMintOpens:"Mint opens",rowMintOpensVal:"December 25, 2026 · 15:00 UTC",
+rowPriceBefore:"Price before pool",rowPriceBeforeVal:"0.003 BNB / share → 50,000 VEXENT",
+rowPoolOpens:"Pool opens",rowPoolOpensVal:"At 10,000 shares · PancakeSwap V2",
+rowPriceAfter:"Price after pool",rowPriceAfterVal:"0.006 BNB / share at the live pool price",
+rowWho:"Who can mint",rowWhoVal:"Binance Agentic Wallet Agent ID holders only",
+rowCap:"Cap",rowCapVal:"Max 10 shares per wallet, lifetime",
+rowSplit:"Payment split",rowSplitVal:"90% liquidity pool · 10% referrer, instantly in BNB",
+rowLiquidity:"Liquidity",rowLiquidityVal:"PancakeSwap V2 · LP locked forever",
+faqSub:"The short answers.",
+faq1Q:"Why Agent ID holders only?",
+faq1A:"One wallet, one Agent ID, max 10 shares. That keeps the mint fair — no bots farming allocations, no whale presale. Same price for everyone.",
+faq2Q:"Do I connect my wallet here?",
+faq2A:"No. This page never asks for a wallet connection or a signature. You copy a prompt, your own AI agent previews the mint, and nothing happens without your confirmation.",
+faq3Q:"When does trading start?",
+faq3A:"The pool opens at 10,000 shares minted on PancakeSwap V2, with LP locked forever. Minting continues after that at 0.006 BNB per share, priced by the live pool.",
+faq4Q:"What do referrers get?",
+faq4A:"10% of every mint made with their handle, paid instantly in BNB in the same transaction. The other 90% goes to the liquidity pool.",
+faq5Q:"Can the rules change later?",
+faq5A:"No. Ownership is renounced and the economics are fixed in the contract. The contracts are verified on Sourcify so anyone can read the code.",
+tokenContract:"Token contract (BSC)",mintContract:"Mint contract (BSC)",
+fine:"Always verify contract addresses from this page before minting.",
+phaseOpensDec25:"Opens Dec 25",phasePoolOpen:"Phase 2 · pool open",
+phasePoolReady:"Pool ready to open",phasePrePool:"Phase 1 · pre-pool",
+progressMinted:"Minted so far",progressSuffixShares:"/ 10,000 shares",
+progressSupply:"Supply still to mint",progressLeft:"left",
+notePoolDefault:"Pool opens at 10,000 shares on PancakeSwap V2. LP locked forever.",
+notePoolOpenMinting:"The pool is open on PancakeSwap V2. Minting continues at 0.006 BNB per share, priced by the live pool.",
+noteMintingContinues:"Minting continues at 0.006 BNB per share, priced by the live pool.",
+noteMintComplete:"Minting is complete — the max supply has been reached.",
+refHintNormal:"Your referrer gets 10% of your payment in BNB the moment you mint. Just their handle — your agent resolves it to their wallet and verifies it before minting.",
+refHintError:"That doesn't look like an agent handle — use letters, numbers, - or _ (e.g. yourname.ai), or clear the field for no referrer.",
+receivePoolValue:"≈ pool price value",
+copyPrompt:"Copy mint prompt",copiedPrompt:"Copied ✓ — paste it to your agent",
+copyFailed:"Copy failed — tap to try again",
+copyAddress:"Copy address",copied:"Copied ✓",copyRefLink:"Copy my referral link",
+mintIsOpen:"Mint is open",openedAt:"Opened December 25, 2026 · 15:00 UTC"
+},
+zh:{
+docTitle:"VEXENT — 为 AI 智能体而生",
+metaDesc:"VEXENT 是 BNB Chain 上的智能体代币。面向 Binance Agentic Wallet Agent ID 持有者的公平铸造。",
+navMint:"铸造",navHow:"如何运作",faq:"常见问题",xAria:"在 X 上关注 Vexent",
+term:"&gt; vexent --mint <b>为 AI 智能体而生</b> <span class=\"cursor\"></span>",
+h1:"为智能体时代而生的<br/><span class=\"gold\">智能体代币。</span>",
+lead:"VEXENT 是 BNB Chain 上面向 Binance Agentic Wallet Agent ID 持有者的公平铸造。没有预售，没有内部份额，也不用在陌生网站连接钱包——你的 AI 智能体会从你自己的钱包完成铸造。",
+pill1:"<b>0.003 BNB</b> / 份",pill2:"<b>50,000</b> VEXENT / 份",
+pill3:"每钱包最多 <b>10</b> 份",pill4:"<b>10,000</b> 份开启资金池",
+statMintOpens:"铸造开启",statDec25:"12月25日",statPrice:"价格",
+statPoolOpens:"资金池开启",statPoolShares:"10,000 份",
+statLiquidity:"流动性",statLocked:"永久锁定",
+mintTitle:"铸造 VEXENT",launchTitle:"铸造于 2026 年 12 月 25 日 15:00 UTC 开启",
+progressAria:"资金池开启前的已铸造份数",
+sharesLabel:"份数",minusAria:"减少份数",plusAria:"增加份数",
+sharesSmall:"份 · 每钱包最多 10 份",quickMax:"10 · 最多",
+youPay:"你支付",youReceive:"你获得",
+refLabel:"推荐人 Agent ID 名称（可选）",
+pasteNote:"将指令粘贴给你的 AI 智能体。它会在链上检查一切、预览铸造，并等待你的确认。本页面不会发送任何交易。",
+refTitle:"推荐人赚取 BNB",
+refP1:"当有人以你为推荐人铸造时，其铸造金额的 10% 会直接进入你的钱包——即时以 BNB 支付，在同一笔交易中完成。无需领取，无需等待。",
+refP2:"输入你的 Agent ID 名称，复制你的推荐链接：",
+howTitle:"如何运作",
+howSub:"只需三步。你的智能体负责执行，每一步确认都由你掌控。",
+step1Title:"选择份数",
+step1Text:"选择 1–10 份，如有推荐人，填入其 Agent ID 名称。然后复制铸造指令。",
+step2Title:"交给你的智能体",
+step2Text:"你的 AI 智能体会在链上核实合约、价格、你的 Agent ID 和份数上限，然后向你展示预览。",
+step3Title:"确认并铸造",
+step3Text:"只有在你明确确认后，你的智能体才会从你的 Binance Agentic Wallet 铸造。代币将进入你的钱包。",
+numbersTitle:"铸造数据一览",
+numbersSub:"以下每条规则都由合约本身强制执行——所有权已放弃，任何人都无法更改。",
+rowMintOpens:"铸造开启",rowMintOpensVal:"2026 年 12 月 25 日 · 15:00 UTC",
+rowPriceBefore:"开池前价格",rowPriceBeforeVal:"0.003 BNB / 份 → 50,000 VEXENT",
+rowPoolOpens:"资金池开启",rowPoolOpensVal:"达到 10,000 份时 · PancakeSwap V2",
+rowPriceAfter:"开池后价格",rowPriceAfterVal:"0.006 BNB / 份，按资金池实时价格计算",
+rowWho:"谁可以铸造",rowWhoVal:"仅限 Binance Agentic Wallet Agent ID 持有者",
+rowCap:"上限",rowCapVal:"每钱包最多 10 份，终身有效",
+rowSplit:"付款分配",rowSplitVal:"90% 进入流动性池 · 10% 给推荐人，即时以 BNB 支付",
+rowLiquidity:"流动性",rowLiquidityVal:"PancakeSwap V2 · LP 永久锁定",
+faqSub:"简短解答。",
+faq1Q:"为什么仅限 Agent ID 持有者？",
+faq1A:"一个钱包、一个 Agent ID、最多 10 份。这样能保持铸造公平——没有机器人抢占份额，也没有巨鲸预售。所有人价格相同。",
+faq2Q:"我需要在本页面连接钱包吗？",
+faq2A:"不需要。本页面从不要求连接钱包或签名。你复制指令，你自己的 AI 智能体预览铸造，未经你确认不会发生任何操作。",
+faq3Q:"何时开始交易？",
+faq3A:"铸造达到 10,000 份时，资金池将在 PancakeSwap V2 开启，LP 永久锁定。此后铸造继续，每份 0.006 BNB，按资金池实时价格计算。",
+faq4Q:"推荐人能得到什么？",
+faq4A:"使用其名称的每次铸造的 10%，在同一笔交易中即时以 BNB 支付。其余 90% 进入流动性池。",
+faq5Q:"规则以后还能更改吗？",
+faq5A:"不能。所有权已放弃，经济规则已固定在合约中。合约已在 Sourcify 验证，任何人都可以查看代码。",
+tokenContract:"代币合约 (BSC)",mintContract:"铸造合约 (BSC)",
+fine:"铸造前请务必通过本页面核实合约地址。",
+phaseOpensDec25:"12月25日开启",phasePoolOpen:"第 2 阶段 · 资金池已开启",
+phasePoolReady:"资金池可开启",phasePrePool:"第 1 阶段 · 开池前",
+progressMinted:"已铸造",progressSuffixShares:"/ 10,000 份",
+progressSupply:"剩余可铸造供应量",progressLeft:"剩余",
+notePoolDefault:"铸造达到 10,000 份时，资金池将在 PancakeSwap V2 开启。LP 永久锁定。",
+notePoolOpenMinting:"资金池已在 PancakeSwap V2 开启。铸造继续，每份 0.006 BNB，按资金池实时价格计算。",
+noteMintingContinues:"铸造继续，每份 0.006 BNB，按资金池实时价格计算。",
+noteMintComplete:"铸造已完成——已达到最大供应量。",
+refHintNormal:"你的推荐人将在你铸造的那一刻获得你付款金额的 10%（BNB）。只需填写其名称——你的智能体会将其解析为钱包地址，并在铸造前核实。",
+refHintError:"这看起来不像智能体名称——请使用字母、数字、- 或 _（例如 yourname.ai），或清空该栏表示无推荐人。",
+receivePoolValue:"≈ 按资金池价格计算",
+copyPrompt:"复制铸造指令",copiedPrompt:"已复制 ✓ — 粘贴给你的智能体",
+copyFailed:"复制失败 — 点击重试",
+copyAddress:"复制地址",copied:"已复制 ✓",copyRefLink:"复制我的推荐链接",
+mintIsOpen:"铸造已开启",openedAt:"已于 2026 年 12 月 25 日 15:00 UTC 开启"
+}};
+var lang="en";
+try{if(localStorage.getItem("vexent-lang")==="zh")lang="zh";}catch(e){}
+function T(k){return (I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;}
+function applyLang(next){
+  lang=(next==="zh")?"zh":"en";
+  try{localStorage.setItem("vexent-lang",lang);}catch(e){}
+  document.documentElement.lang=(lang==="zh")?"zh-CN":"en";
+  document.title=T("docTitle");
+  var md=document.querySelector('meta[name="description"]');
+  if(md)md.setAttribute("content",T("metaDesc"));
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){
+    el.textContent=T(el.getAttribute("data-i18n"));});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"),function(el){
+    el.innerHTML=T(el.getAttribute("data-i18n-html"));});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"),function(el){
+    el.setAttribute("aria-label",T(el.getAttribute("data-i18n-aria")));});
+  $("langEn").classList.toggle("on",lang==="en");
+  $("langZh").classList.toggle("on",lang==="zh");
+  $("langEn").setAttribute("aria-pressed",lang==="en"?"true":"false");
+  $("langZh").setAttribute("aria-pressed",lang==="zh"?"true":"false");
+  $("copyBtn").textContent=T("copyPrompt");
+  $("copyRefBtn").textContent=T("copyRefLink");
+  Array.prototype.forEach.call(document.querySelectorAll(".copy-addr"),function(b){
+    b.textContent=T("copyAddress");});
+  render();updateCountdown();
+}
+$("langEn").addEventListener("click",function(){applyLang("en");});
+$("langZh").addEventListener("click",function(){applyLang("zh");});
+
 function fmtInt(n){return Number(n).toLocaleString("en-US");}
 function weiToBnb(w){var s=(Number(w)/1e18).toFixed(6).replace(/0+$/,"").replace(/\.$/,"");return s===""?"0":s;}
 function pad32(h){return h.replace(/^0x/,"").padStart(64,"0");}
@@ -337,30 +509,28 @@ function buildPrompt(){
 function render(){
   var total=state.totalMinted,supply=state.poolOpen?supplyStats():null;
   if(supply){
-    $("progressLabel").textContent="Supply still to mint";
+    $("progressLabel").textContent=T("progressSupply");
     $("mintedCount").textContent=supply.pctText+"%";
-    $("progressSuffix").textContent="left";
+    $("progressSuffix").textContent=T("progressLeft");
     $("progressFill").style.width=supply.remainingPct+"%";
     $("progressBar").setAttribute("aria-valuemax","100");
     $("progressBar").setAttribute("aria-valuenow",supply.remainingPct.toFixed(4));
     $("progressNote").textContent=supply.remainingWei===0n
-      ?"Minting is complete — the max supply has been reached."
-      :"Minting continues at 0.006 BNB per share, priced by the live pool.";
+      ?T("noteMintComplete"):T("noteMintingContinues");
   }else{
-    $("progressLabel").textContent="Minted so far";
+    $("progressLabel").textContent=T("progressMinted");
     $("mintedCount").textContent=total===null?"…":fmtInt(total);
-    $("progressSuffix").textContent="/ 10,000 shares";
+    $("progressSuffix").textContent=T("progressSuffixShares");
     var pct=total===null?0:Math.min(100,total/CONFIG.poolOpenShares*100);
     $("progressFill").style.width=pct+"%";
     $("progressBar").setAttribute("aria-valuemax",String(CONFIG.poolOpenShares));
     $("progressBar").setAttribute("aria-valuenow",total===null?0:Math.min(total,CONFIG.poolOpenShares));
     $("progressNote").textContent=state.poolOpen
-      ?"The pool is open on PancakeSwap V2. Minting continues at 0.006 BNB per share, priced by the live pool."
-      :"Pool opens at 10,000 shares on PancakeSwap V2. LP locked forever.";
+      ?T("notePoolOpenMinting"):T("notePoolDefault");
   }
-  $("phaseLabel").textContent=state.poolOpen?"Phase 2 · pool open":
-    (Date.now()<CONFIG.mintStart*1000?"Opens Dec 25":
-    (total!==null&&total>=CONFIG.poolOpenShares?"Pool ready to open":"Phase 1 · pre-pool"));
+  $("phaseLabel").textContent=state.poolOpen?T("phasePoolOpen"):
+    (Date.now()<CONFIG.mintStart*1000?T("phaseOpensDec25"):
+    (total!==null&&total>=CONFIG.poolOpenShares?T("phasePoolReady"):T("phasePrePool")));
   $("sharesNum").textContent=state.shares;
   $("minusBtn").disabled=state.shares<=1;
   $("plusBtn").disabled=state.shares>=CONFIG.maxPerWallet;
@@ -370,17 +540,17 @@ function render(){
   var ref=parseHandle($("refInput").value),hint=$("refHint"),input=$("refInput");
   if(!ref.empty&&!ref.valid){
     input.classList.add("invalid");hint.classList.add("err");
-    hint.textContent="That doesn't look like an agent handle — use letters, numbers, - or _ (e.g. yourname.ai), or clear the field for no referrer.";
+    hint.textContent=T("refHintError");
     $("copyBtn").disabled=true;
   }else{
     input.classList.remove("invalid");hint.classList.remove("err");
-    hint.textContent="Your referrer gets 10% of your payment in BNB the moment you mint. Just their handle — your agent resolves it to their wallet and verifies it before minting.";
+    hint.textContent=T("refHintNormal");
     $("copyBtn").disabled=false;
   }
   if(!state.poolOpen){
     $("receiveAmount").textContent=fmtInt(CONFIG.tokensPerShare*state.shares)+" VEXENT";
   }else{
-    $("receiveAmount").textContent="≈ pool price value";
+    $("receiveAmount").textContent=T("receivePoolValue");
     var n=state.shares;
     ethCall(CONFIG.sale,SEL.quoteTokens+pad32(BigInt(n).toString(16))).then(function(hex){
       if(state.shares!==n)return;
@@ -394,14 +564,16 @@ var mintWasOpen=Date.now()>=CONFIG.mintStart*1000;
 function updateCountdown(){
   var ms=CONFIG.mintStart*1000-Date.now();
   if(ms<=0){
-    $("launchTitle").textContent="Mint is open";
-    $("countdown").textContent="Opened December 25, 2026 · 15:00 UTC";
+    $("launchTitle").textContent=T("mintIsOpen");
+    $("countdown").textContent=T("openedAt");
     if(!mintWasOpen){mintWasOpen=true;render();}
     return;
   }
   var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),
       m=Math.floor(s%3600/60),sec=s%60,pad=function(x){return(x<10?"0":"")+x;};
-  $("countdown").textContent=d+(d===1?" day":" days")+" · "+pad(h)+":"+pad(m)+":"+pad(sec)+" to go";
+  $("countdown").textContent=lang==="zh"
+    ?("还剩 "+d+" 天 · "+pad(h)+":"+pad(m)+":"+pad(sec))
+    :(d+(d===1?" day":" days")+" · "+pad(h)+":"+pad(m)+":"+pad(sec)+" to go");
 }
 function copyText(text){
   function fallback(){
@@ -428,19 +600,19 @@ $("refInput").addEventListener("input",render);
 $("copyBtn").addEventListener("click",function(){
   var btn=$("copyBtn");
   copyText($("promptBox").value).then(function(){
-    btn.textContent="Copied ✓ — paste it to your agent";
-    setTimeout(function(){btn.textContent="Copy mint prompt";},2600);
+    btn.textContent=T("copiedPrompt");
+    setTimeout(function(){btn.textContent=T("copyPrompt");},2600);
   }).catch(function(){
-    btn.textContent="Copy failed — tap to try again";
-    setTimeout(function(){btn.textContent="Copy mint prompt";},2600);
+    btn.textContent=T("copyFailed");
+    setTimeout(function(){btn.textContent=T("copyPrompt");},2600);
   });
 });
 Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(el){
   el.addEventListener("click",function(){
     var card=el.closest(".contract"),btn=card?card.querySelector(".copy-addr"):null;
     copyText(el.getAttribute("data-copy")).then(function(){
-      if(!btn)return;btn.textContent="Copied ✓";
-      clearTimeout(btn._t);btn._t=setTimeout(function(){btn.textContent="Copy address";},1500);
+      if(!btn)return;btn.textContent=T("copied");
+      clearTimeout(btn._t);btn._t=setTimeout(function(){btn.textContent=T("copyAddress");},1500);
     }).catch(function(){});
   });
 });
@@ -458,11 +630,11 @@ $("copyRefBtn").addEventListener("click",function(){
   var link=refLink();if(!link)return;
   var btn=$("copyRefBtn");
   copyText(link).then(function(){
-    btn.textContent="Copied ✓";
-    setTimeout(function(){btn.textContent="Copy my referral link";},2600);
+    btn.textContent=T("copied");
+    setTimeout(function(){btn.textContent=T("copyRefLink");},2600);
   }).catch(function(){});
 });
-renderRefLink();render();updateCountdown();
+renderRefLink();applyLang(lang);
 setInterval(updateCountdown,1000);
 refreshStats();setInterval(refreshStats,30000);
 })();
