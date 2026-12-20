@@ -46,6 +46,7 @@ h1 .gold{color:#f5a623}
 .bar{height:12px;background:#1c1913;border:1px solid #2e2a20;border-radius:999px;overflow:hidden}
 .bar div{height:100%;width:0;background:linear-gradient(90deg,#b97a12,#f5a623);transition:width .8s}
 .note{color:#8f8774;font-size:12.5px;line-height:1.55;margin:8px 0 0}
+.pctrow{display:none;text-align:right;color:#f5a623;font-size:12.5px;margin:6px 0 0}
 .label{color:#8f8774;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:20px 0 9px}
 .stepper{display:flex;align-items:center;gap:12px}
 .sbtn{width:48px;height:48px;border-radius:13px;border:1px solid #332d1f;background:#171410;color:#fff;font-size:23px;cursor:pointer}
@@ -143,6 +144,7 @@ img,svg,input,button{max-width:100%}
     <div class="launch"><strong id="launchTitle" data-i18n="launchTitle">Mint opens December 25, 2026 · 15:00 UTC</strong><span id="countdown">…</span></div>
     <div class="prow"><span id="progressLabel">Minted so far</span><span><b id="mintedCount">…</b> <span id="progressSuffix">/ 10,000 shares</span></span></div>
     <div class="bar" id="progressBar" role="progressbar" aria-label="Shares minted toward pool opening" data-i18n-aria="progressAria" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0"><div id="progressFill"></div></div>
+    <p class="pctrow" id="progressPct"></p>
     <p class="note" id="progressNote">Pool opens at 10,000 shares on PancakeSwap V2. LP locked forever.</p>
 
     <div class="label" data-i18n="sharesLabel">Shares</div>
@@ -516,6 +518,8 @@ function render(){
     $("progressFill").style.width=supply.mintedPct+"%";
     $("progressBar").setAttribute("aria-valuemax","100");
     $("progressBar").setAttribute("aria-valuenow",supply.mintedPct.toFixed(4));
+    $("progressPct").style.display="block";
+    $("progressPct").textContent=(supply.mintedPct>=100?"100":supply.mintedPct.toFixed(2))+"%";
     $("progressNote").textContent=supply.remainingWei===0n
       ?T("noteMintComplete"):T("noteMintingContinues");
   }else{
@@ -526,6 +530,7 @@ function render(){
     $("progressFill").style.width=pct+"%";
     $("progressBar").setAttribute("aria-valuemax",String(CONFIG.poolOpenShares));
     $("progressBar").setAttribute("aria-valuenow",total===null?0:Math.min(total,CONFIG.poolOpenShares));
+    $("progressPct").style.display="none";
     $("progressNote").textContent=state.poolOpen
       ?T("notePoolOpenMinting"):T("notePoolDefault");
   }
