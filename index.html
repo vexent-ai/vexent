@@ -322,7 +322,7 @@ receivePoolValue:"≈ pool price value",
 copyPrompt:"Copy mint prompt",copiedPrompt:"Copied ✓ — paste it to your agent",
 copyFailed:"Copy failed — tap to try again",
 copyAddress:"Copy address",copied:"Copied ✓",copyRefLink:"Copy my referral link",
-mintIsOpen:"Mint is open",openedAt:"Opened December 25, 2026 · 15:00 UTC"
+mintIsOpen:"Genesis Round ends in",openedAt:"Opened December 25, 2026 · 15:00 UTC",round2Open:"Round 2 is open",round2Note:"The pool is open on PancakeSwap V2"
 },
 zh:{
 docTitle:"VEXENT — 为 AI 智能体而生",
@@ -391,7 +391,7 @@ receivePoolValue:"≈ 按资金池价格计算",
 copyPrompt:"复制铸造指令",copiedPrompt:"已复制 ✓ — 粘贴给你的智能体",
 copyFailed:"复制失败 — 点击重试",
 copyAddress:"复制地址",copied:"已复制 ✓",copyRefLink:"复制我的推荐链接",
-mintIsOpen:"铸造已开启",openedAt:"已于 2026 年 12 月 25 日 15:00 UTC 开启"
+mintIsOpen:"创世轮剩余时间",openedAt:"已于 2026 年 12 月 25 日 15:00 UTC 开启",round2Open:"第二轮已开启",round2Note:"资金池已在 PancakeSwap V2 开启"
 }};
 var lang="en";
 try{if(localStorage.getItem("vexent-lang")==="zh")lang="zh";}catch(e){}
@@ -572,9 +572,20 @@ var mintWasOpen=Date.now()>=CONFIG.mintStart*1000;
 function updateCountdown(){
   var ms=CONFIG.mintStart*1000-Date.now();
   if(ms<=0){
-    $("launchTitle").textContent=T("mintIsOpen");
-    $("countdown").textContent=T("openedAt");
     if(!mintWasOpen){mintWasOpen=true;render();}
+    if(state.poolOpen){
+      $("launchTitle").textContent=T("round2Open");
+      $("countdown").textContent=T("round2Note");
+      return;
+    }
+    var endMs=(CONFIG.mintStart+72*3600)*1000-Date.now();
+    $("launchTitle").textContent=T("mintIsOpen");
+    if(endMs<=0){$("countdown").textContent="00:00:00";return;}
+    var es=Math.floor(endMs/1000),ed=Math.floor(es/86400),eh=Math.floor(es%86400/3600),
+        em=Math.floor(es%3600/60),esec=es%60,epad=function(x){return(x<10?"0":"")+x;};
+    $("countdown").textContent=lang==="zh"
+      ?("还剩 "+ed+" 天 · "+epad(eh)+":"+epad(em)+":"+epad(esec))
+      :(ed+(ed===1?" day":" days")+" · "+epad(eh)+":"+epad(em)+":"+epad(esec)+" left");
     return;
   }
   var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),
