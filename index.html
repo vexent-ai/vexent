@@ -309,7 +309,7 @@ fine:"Always verify contract addresses from this page before minting.",
 phaseOpensDec25:"Opens Dec 25",phasePoolOpen:"Round 2",
 phasePoolReady:"Pool ready to open",phasePrePool:"Genesis Round",
 progressMinted:"Minted so far",progressSuffixShares:"/ 10,000 shares",
-progressSupply:"Total Minted",progressLeft:"/ 100B VEXENT",
+progressSupply:"Total Minted",progressLeft:"shares",
 notePoolDefault:"Pool opens at 10,000 shares on PancakeSwap V2. LP locked forever.",
 notePoolOpenMinting:"The pool is open on PancakeSwap V2. Minting continues at 0.006 BNB per share, priced by the live pool.",
 noteMintingContinues:"Minting continues at 0.006 BNB per share, priced by the live pool.",
@@ -378,7 +378,7 @@ fine:"铸造前请务必通过本页面核实合约地址。",
 phaseOpensDec25:"12月25日开启",phasePoolOpen:"第二轮",
 phasePoolReady:"资金池可开启",phasePrePool:"创世轮",
 progressMinted:"已铸造",progressSuffixShares:"/ 10,000 份",
-progressSupply:"总铸造量",progressLeft:"/ 100B VEXENT",
+progressSupply:"总铸造量",progressLeft:"份",
 notePoolDefault:"铸造达到 10,000 份时，资金池将在 PancakeSwap V2 开启。LP 永久锁定。",
 notePoolOpenMinting:"资金池已在 PancakeSwap V2 开启。铸造继续，每份 0.006 BNB，按资金池实时价格计算。",
 noteMintingContinues:"铸造继续，每份 0.006 BNB，按资金池实时价格计算。",
@@ -511,7 +511,7 @@ function render(){
   var total=state.totalMinted,supply=state.poolOpen?supplyStats():null;
   if(supply){
     $("progressLabel").textContent=T("progressSupply");
-    $("mintedCount").textContent=supply.mintedText;
+    $("mintedCount").textContent=total===null?"…":fmtInt(total);
     $("progressSuffix").textContent=T("progressLeft");
     $("progressFill").style.width=supply.mintedPct+"%";
     $("progressBar").setAttribute("aria-valuemax","100");
