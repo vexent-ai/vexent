@@ -127,7 +127,7 @@ img,svg,input,button{max-width:100%}
     <p class="lead" data-i18n="lead">VEXENT is a fair mint on BNB Chain for Binance Agentic Wallet Agent ID holders. No presale, no insiders.</p>
     <div class="pills">
       <span class="pill" id="pill1" data-i18n-html="pill1"><b>0.003 BNB</b> / share</span>
-      <span class="pill" data-i18n-html="pill2"><b>50,000</b> VEXENT / share</span>
+      <span class="pill" id="pill2" data-i18n-html="pill2"><b>50,000</b> VEXENT / share</span>
       <span class="pill" data-i18n-html="pill3">Max <b>10</b> shares / wallet</span>
       <span class="pill" data-i18n-html="pill4">Pool at <b>10,000</b> shares</span>
     </div>
@@ -262,7 +262,7 @@ navMint:"Mint",navHow:"How it works",faq:"FAQ",xAria:"Vexent on X",
 term:"&gt; vexent --mint <b>built for AI agents</b> <span class=\"cursor\"></span>",
 h1:"The agentic coin<br/>for the <span class=\"gold\">agent era.</span>",
 lead:"VEXENT is a fair mint on BNB Chain for Binance Agentic Wallet Agent ID holders. No presale, no insiders.",
-pill1:"<b>0.003 BNB</b> / share",pill1Open:"<b>0.006 BNB</b> / share",pill2:"<b>50,000</b> VEXENT / share",
+pill1:"<b>0.003 BNB</b> / share",pill1Open:"<b>0.006 BNB</b> / share",pill2:"<b>50,000</b> VEXENT / share",pill2Open:"<b>Live pool price</b> / share",
 pill3:"Max <b>10</b> shares / wallet",pill4:"Pool at <b>10,000</b> shares",
 statMintOpens:"Mint opens",statDec25:"Dec 25",statPrice:"Price",
 statPoolOpens:"Pool opens",statPoolShares:"10,000 shares",
@@ -331,7 +331,7 @@ navMint:"铸造",navHow:"如何运作",faq:"常见问题",xAria:"在 X 上关注
 term:"&gt; vexent --mint <b>为 AI 智能体而生</b> <span class=\"cursor\"></span>",
 h1:"为智能体时代而生的<br/><span class=\"gold\">智能体代币。</span>",
 lead:"VEXENT 是 BNB Chain 上面向 Binance Agentic Wallet Agent ID 持有者的公平铸造。没有预售，没有内部份额。",
-pill1:"<b>0.003 BNB</b> / 份",pill1Open:"<b>0.006 BNB</b> / 份",pill2:"<b>50,000</b> VEXENT / 份",
+pill1:"<b>0.003 BNB</b> / 份",pill1Open:"<b>0.006 BNB</b> / 份",pill2:"<b>50,000</b> VEXENT / 份",pill2Open:"<b>资金池实时价格</b> / 份",
 pill3:"每钱包最多 <b>10</b> 份",pill4:"<b>10,000</b> 份开启资金池",
 statMintOpens:"铸造开启",statDec25:"12月25日",statPrice:"价格",
 statPoolOpens:"资金池开启",statPoolShares:"10,000 份",
@@ -534,8 +534,10 @@ function render(){
     $("progressNote").textContent=state.poolOpen
       ?T("notePoolOpenMinting"):T("notePoolDefault");
   }
-  $("pill1").innerHTML=state.poolOpen?T("pill1Open"):T("pill1");
-  $("statPriceVal").textContent=state.poolOpen?"0.006 BNB":"0.003 BNB";
+  var round2=state.poolOpen||state.priceWei>=CONFIG.postPriceWei;
+  $("pill1").innerHTML=round2?T("pill1Open"):T("pill1");
+  $("pill2").innerHTML=round2?T("pill2Open"):T("pill2");
+  $("statPriceVal").textContent=round2?"0.006 BNB":"0.003 BNB";
   $("phaseLabel").textContent=state.poolOpen?T("phasePoolOpen"):
     (Date.now()<CONFIG.mintStart*1000?T("phaseOpensDec25"):
     (total!==null&&total>=CONFIG.poolOpenShares?T("phasePoolReady"):T("phasePrePool")));
@@ -555,8 +557,10 @@ function render(){
     hint.textContent=T("refHintNormal");
     $("copyBtn").disabled=false;
   }
-  if(!state.poolOpen){
+  if(!state.poolOpen&&state.priceWei<CONFIG.postPriceWei){
     $("receiveAmount").textContent=fmtInt(CONFIG.tokensPerShare*state.shares)+" VEXENT";
+  }else if(!state.poolOpen){
+    $("receiveAmount").textContent=T("receivePoolValue");
   }else{
     $("receiveAmount").textContent=T("receivePoolValue");
     var n=state.shares;
@@ -580,7 +584,9 @@ function updateCountdown(){
     }
     var endMs=(CONFIG.mintStart+72*3600)*1000-Date.now();
     $("launchTitle").textContent=T("mintIsOpen");
-    if(endMs<=0){$("countdown").textContent="00:00:00";return;}
+    if(endMs<=0||state.priceWei>=CONFIG.postPriceWei){
+      $("launchTitle").textContent=T("phasePoolReady");
+      $("countdown").textContent=T("round2Note");return;}
     var es=Math.floor(endMs/1000),ed=Math.floor(es/86400),eh=Math.floor(es%86400/3600),
         em=Math.floor(es%3600/60),esec=es%60,epad=function(x){return(x<10?"0":"")+x;};
     $("countdown").textContent=lang==="zh"
