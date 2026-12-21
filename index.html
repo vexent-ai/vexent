@@ -488,6 +488,8 @@ function buildPrompt(){
   ];
   if(Date.now()<CONFIG.mintStart*1000){
     lines.push("- Mint opens December 25, 2026, 15:00 UTC. Do NOT send the transaction before that time — the contract will reject it. Prepare everything and wait, or remind me when it opens.");
+  }else{
+    lines.push("- Mint is LIVE now. Do not wait — run the checks below right away and show me the preview for my confirmation.");
   }
   lines.push("","REFERRER:");
   if(!ref.empty&&ref.valid){
@@ -497,7 +499,7 @@ function buildPrompt(){
   }
   lines.push(
     "","BEFORE MINTING — CHECK ALL OF THESE ON-CHAIN:",
-    "1. currentPrice() on the mint contract. If it is not "+perShare+" "+CONFIG.currency+", tell me the live price and the new total before going further.",
+    "1. currentPrice() and poolOpen() on the mint contract. If the live price is not "+perShare+" "+CONFIG.currency+", tell me the live price, whether the pool is open, and the new total before going further.",
     "2. My wallet has a Binance Agentic Wallet Agent ID (handleOf(my address) on the registry is not empty). Only Agent ID wallets can mint.",
     "3. My already-minted shares + "+n+" does not exceed the "+CONFIG.maxPerWallet+" shares/wallet cap.",
     "4. My BNB balance covers "+total+" "+CONFIG.currency+" plus gas.",
