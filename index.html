@@ -486,11 +486,7 @@ function buildPrompt(){
     "- I receive: "+receive+".",
     "- Max "+CONFIG.maxPerWallet+" shares per wallet, lifetime."
   ];
-  if(Date.now()<CONFIG.mintStart*1000){
-    lines.push("- Mint opens December 25, 2026, 15:00 UTC. Do NOT send the transaction before that time — the contract will reject it. Prepare everything and wait, or remind me when it opens.");
-  }else{
-    lines.push("- Mint is LIVE now. Do not wait — run the checks below right away and show me the preview for my confirmation.");
-  }
+  lines.push("- Mint is LIVE now. Do not wait — run the checks below right away and show me the preview for my confirmation.");
   lines.push("","REFERRER:");
   if(!ref.empty&&ref.valid){
     lines.push("- My referrer's Agent ID handle is "+ref.handle+".ai. Resolve it to a wallet address through the Agent ID registry above, then verify on-chain that handleOf(that address) returns exactly \""+ref.handle+"\". If you cannot resolve or verify it, STOP and ask me — do not mint with a guessed or unverified referrer.");
