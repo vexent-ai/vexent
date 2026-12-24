@@ -112,16 +112,62 @@ img,svg,input,button{max-width:100%}
  .trow{font-size:15px;padding:15px 16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.hero{grid-template-columns:1.05fr .95fr;grid-template-areas:"copy card" "stats card"}
+.hero-copy{grid-area:copy}
+.hero>.card{grid-area:card}
+.hero>.stats{grid-area:stats;margin-top:22px}
+.paste-note{color:#cfc6b0}
+.contracts .contract:last-child{grid-column:1/-1}
+@media(max-width:880px){
+  .hero{grid-template-columns:1fr;grid-template-areas:"copy" "card" "stats"}
+  .hero>.stats{margin-top:8px}
+}
+@media(max-width:640px){
+  .top{align-items:center}
+  .nav{flex-wrap:nowrap;gap:6px;justify-content:flex-start}
+  .nav a{padding:7px 9px;font-size:12.5px}
+  .lang-toggle button{padding:7px 9px;font-size:12.5px}
+  .hero{padding-top:22px;gap:18px}
+  h1{font-size:clamp(40px,11vw,52px)}
+  .lead{margin:14px 0}
+  .contract{padding:15px 12px}
+  .addr{font-size:11.5px;word-break:normal;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .nav a{padding:6px 7px;font-size:12px}
+  .lang-toggle button{padding:6px 7px;font-size:12px}
+  .addr{font-size:11px}
+}
+
+
+.xlink{color:#cfc7b4;text-decoration:none;font-size:13px;padding:8px 11px;border:1px solid #2b271e;border-radius:999px;display:inline-flex;align-items:center}
+.xlink:hover{color:#fff;border-color:#f5a623}
+@media(max-width:640px){
+  .top{display:flex;flex-wrap:wrap;align-items:center}
+  .brand{order:1}
+  .xlink{order:2;margin-left:auto;padding:7px 10px}
+  .nav{order:3;width:100%;flex-wrap:nowrap;gap:6px}
+}
+
+
+@media(max-width:360px){
+  .wrap{padding:0 14px}
+  .contract{padding:14px 10px}
+  .addr{font-size:10px;letter-spacing:-.02em;white-space:nowrap}
+}
+
 </style></head><body><div class="wrap">
 
 <header class="top">
   <div class="brand"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 16 L50 84 L63 58 L56 49 L75 16 L88 16 L50 92 L6 16 Z" fill="#fff"/></svg></span>VEXENT</div>
   <nav class="nav"><a href="#mint" data-i18n="navMint">Mint</a><a href="#how" data-i18n="navHow">How it works</a><a href="#faq" data-i18n="faq">FAQ</a><span class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="langEn" aria-pressed="true">EN</button><button type="button" id="langZh" aria-pressed="false">中文</button></span>
-  <a href="https://x.com/vexent_ai" target="_blank" rel="noopener" aria-label="Vexent on X" data-i18n-aria="xAria"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></nav>
+  </nav>
+  <a class="xlink" href="https://x.com/vexent_ai" target="_blank" rel="noopener" aria-label="Vexent on X" data-i18n-aria="xAria"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
 </header>
 
 <div class="hero">
-  <div>
+  <div class="hero-copy">
     <p class="term" data-i18n-html="term">&gt; vexent --mint <b>built for AI agents</b> <span class="cursor"></span></p>
     <h1 data-i18n-html="h1">The agentic coin<br/>for the <span class="gold">agent era.</span></h1>
     <p class="lead" data-i18n="lead">VEXENT is a fair mint on BNB Chain for Binance Agentic Wallet Agent ID holders. No presale, no insiders.</p>
@@ -130,12 +176,6 @@ img,svg,input,button{max-width:100%}
       <span class="pill" id="pill2" data-i18n-html="pill2"><b>50,000</b> VEXENT / share</span>
       <span class="pill" data-i18n-html="pill3">Max <b>10</b> shares / wallet</span>
       <span class="pill" data-i18n-html="pill4">Pool at <b>10,000</b> shares</span>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="k" data-i18n="statMintOpens">Mint opens</div><div class="v" data-i18n="statDec25">Dec 25</div></div>
-      <div class="stat"><div class="k" data-i18n="statPrice">Price</div><div class="v" id="statPriceVal">0.003 BNB</div></div>
-      <div class="stat"><div class="k" data-i18n="statPoolAlloc">Pool Allocation</div><div class="v">90%</div></div>
-      <div class="stat"><div class="k" data-i18n="statReferral">Referral Rewards</div><div class="v">10%</div></div>
     </div>
   </div>
 
@@ -169,8 +209,15 @@ img,svg,input,button{max-width:100%}
 
     <textarea id="promptBox" style="display:none" aria-hidden="true" readonly></textarea>
     <button class="copy" id="copyBtn">Copy mint prompt</button>
-    <p class="note" style="text-align:center" data-i18n="pasteNote">Paste the prompt to your AI agent. It checks everything on-chain, previews the mint, and waits for your OK. Nothing is sent from this page.</p>
+    <p class="note paste-note" data-i18n="pasteNote">Paste the prompt to your AI agent. It checks everything on-chain, previews the mint, and waits for your OK. Nothing is sent from this page.</p>
   </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k" data-i18n="statMintOpens">Mint opens</div><div class="v" data-i18n="statDec25">Dec 25</div></div>
+      <div class="stat"><div class="k" data-i18n="statPrice">Price</div><div class="v" id="statPriceVal">0.003 BNB</div></div>
+      <div class="stat"><div class="k" data-i18n="statPoolAlloc">Pool Allocation</div><div class="v">90%</div></div>
+      <div class="stat"><div class="k" data-i18n="statReferral">Referral Rewards</div><div class="v">10%</div></div>
+    </div>
 </div>
 
 <section>
